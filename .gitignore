@@ -1,0 +1,21 @@
+# 数据与凭据（硬红线）
+data/raw/
+data/processed/
+data/eval/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 构建产物
+target/
+node_modules/
+dist/
+build/
+*.log
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
