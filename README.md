@@ -74,7 +74,7 @@ curl http://127.0.0.1:5200/api/health
 ```
 
 前提：本机 `python3 scripts/http_api.py --port 8102` 已起；后端若在另一台机，用反向隧道把 8102 暴露过去：`ssh -fN -R 8102:127.0.0.1:8102 <dev-host>`。
-细节与踩坑：`review/backend-202-notes.md`。
+细节与踩坑：`review/backend-dev-notes.md`。
 
 ## 技术栈
 
