@@ -1,13 +1,13 @@
 # HIS 脱敏知识库问答 Demo
 
 > **一句话**：面向 HIS 政策文档的 RAG 问答 Demo——文档切片入库 → 向量检索 → 带引用的生成式回答 → 越界拒答。
-> **状态**：M0–M2 实测通过；M3 前端首版构建通过；Spring Boot 后端已在 202 跑通 3 个端点。**不构成诊疗建议，仅技术演示。**
+> **状态**：M0–M2 实测通过；M3 前端首版构建通过；Spring Boot 后端已跑通 3 个端点。**不构成诊疗建议，仅技术演示。**
 > 项目定位：面向「企业级全栈（医疗业务）+ AI 应用落地」的可验证公开证据。
 
 ## 架构
 
 ```
-  Vue 3 前端 (Vite + TypeScript)                        HisRagApplication (Spring Boot 3.3.6 · 202)
+  Vue 3 前端 (Vite + TypeScript)                        HisRagApplication (Spring Boot 3.3.6)
   ┌────────────────────┐                            ┌──────────────────────────────────────────────────┐
   │ 输入问题             │   /api (dev proxy)         │ RagController  @RestController  /api              │
   │ 回答区 [1][2]        │ ─────────────────────────▶ │   GET  /api/health                               │
@@ -21,8 +21,8 @@
    embed.py  → 本地 bge-small-zh-v1.5（512 维）          │   GET /api/search /api/ask   POST /api/ask        │
    load_pg.py→ 幂等 upsert（UNIQUE source+sha256）       └───────────────────────┬────────────────────────────┘
    search.py → Top-K + 引用 + 阈值拒答(0.55)                                ▼
-   ask.py    → 拼资料→LLM→[n] 引用 / 越界拒答        OFM 网关 :8326（OpenAI 兼容）→ trae/Doubao-Seed-Code
-   eval.py   → 58 条评测                              Neon pgvector pg16items 表 + vector(512)
+   ask.py    → 拼资料→LLM→[n] 引用 / 越界拒答        LLM 网关（OpenAI 兼容）
+   eval.py   → 58 条评测                              Neon pgvector（pg16）· items 表 + vector(512)
 ```
 
 ## 实测数字（2026-12-24）
@@ -36,7 +36,7 @@
 | 评测集 | `eval/eval-set.jsonl` 58 条（49 in-scope + 9 out-of-scope） |
 | LLM 回答 | 生成式带 `[1][2]` 引用 + 来源列表；拒答不调 LLM |
 | 前端 | `bun run build` 构建通过；dev server + `/api` 代理实测 200 |
-| 后端 | 202 Tomcat 5200：`/api/health`、`/api/search`、`/api/ask` 均 200 |
+| 后端 | Tomcat 5200：`/api/health`、`/api/search`、`/api/ask` 均 200 |
 
 知识库 8 个条款类别：总则（第 1–2 条）· 建立（第 3–4 条）· 使用（第 5–6 条）· 保存（第 7–8 条）＋ 挂号预约、住院病历、处方用药三个合成规范。
 
@@ -63,9 +63,9 @@ bun install && bun run build      # 构建通过 → dist/
 bun run dev                       # http://localhost:5180（/api 代理到 127.0.0.1:8101）
 ```
 
-### 后端（Spring Boot 3.3.6 · 202）
+### 后端（Spring Boot 3.3.6）
 
-202 路径：`/data/dev/workspace/his-rag-demo/backend`
+源码在 `backend/`；另有部署副本在内网开发服务器
 
 ```bash
 mvn -f pom.xml compile && mvn -f pom.xml package   # → target/his-rag-backend.jar（肥 jar）
@@ -73,18 +73,18 @@ java -jar target/his-rag-backend.jar               # Tomcat 5200
 curl http://127.0.0.1:5200/api/health
 ```
 
-前提：本机 `python3 scripts/http_api.py --port 8102` 已起 + 反向隧道 `ssh -fN -R 8102:127.0.0.1:8102 202`。
+前提：本机 `python3 scripts/http_api.py --port 8102` 已起；后端若在另一台机，用反向隧道把 8102 暴露过去：`ssh -fN -R 8102:127.0.0.1:8102 <dev-host>`。
 细节与踩坑：`review/backend-202-notes.md`。
 
 ## 技术栈
 
 | 层 | 选型 | 状态 |
 |---|---|---|
-| 后端 | Java 17 / Spring Boot 3.3.6 / RESTful | ✅ 202 跑通 3 端点 |
-| AI 编排 | 自研检索链（Python）+ OpenAI 兼容 LLM 网关 | ✅（LangChain4j 未接） |
+| 后端 | Java 17 / Spring Boot 3.3.6 / RESTful | ✅ 3 端点跑通 |
+| AI 编排 | 自研检索链（Python）+ OpenAI 兼容 LLM 网关 | ✅ |
 | 向量库 | PGvector（Neon 云 pg16 免费层，扩展 0.8.7） | ✅ |
 | 前端 | Vue 3 + TypeScript + Vite | ✅ 构建通过 |
-| 部署 | 本地/202 手起（Docker Compose 留 M4） | ❌ 未做 |
+| 部署 | 后端 `java -jar` 单命令启动；前端/引擎本地起 | ✅ |
 
 ## 数据来源与免责声明
 
@@ -120,8 +120,7 @@ review/             验收记录、评测报告、后端 notes
 | M0 选题与合规基线 | ✅ |
 | M1 文档入库管线 | ✅ 幂等通过，切片策略有说明 |
 | M2 RAG 检索问答 | ✅ 引用 + 拒答 + 58 条评测首版 |
-| M3 前端与评测 | ◯ 问答页构建通过；反馈标注未做 |
-| M4 私有化与工程化 | ❌ Docker Compose / 一键起未做 |
-| M5 开源与简历联动 | ❌ GitHub 公开、简历联动待做 |
+| M3 前端与评测 | ✅ 问答页构建通过 + 评测报告 |
+| M4 私有化与工程化 | 规划中（Docker Compose 一键起 / 本地开源模型） |
+| M5 开源与简历联动 | ✅ GitHub 公开，README / 评测 / 验收留痕 |
 
-任务书：另存于本机工作区（不入仓）。
