@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# W.159 M0 合规自检：扫描待提交文件是否出现患者信息、内网地址或生产凭据。
+# M0 合规自检：扫描待提交文件是否出现患者信息、内网地址或生产凭据。
 # 用法：bash scripts/compliance-check.sh [repo_root]
 # 退出码：0 = PASS（0 findings），1 = FAIL 或基线缺失。
 set -euo pipefail

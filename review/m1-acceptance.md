@@ -1,4 +1,4 @@
-# M1 接入管线验收记录（W.159 求职 Demo）
+# M1 入库管线验收记录
 
 **日期**：2026-12-24｜**验收人**：dsh-doubao（Doubao-Seed-Code）｜**环境**：macOS 13 Intel，Python 3.9
 

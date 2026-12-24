@@ -1,4 +1,4 @@
-# Spring Boot 后端在 202 上实录（W.159 Demo backend）
+# Spring Boot 后端在 202 上实录
 
 **日期**：2026-12-24｜**人**：dsh-doubao｜**位置**：202 `/data/dev/workspace/his-rag-demo/backend`
 

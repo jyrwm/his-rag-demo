@@ -1,4 +1,4 @@
-# M2 RAG 检索问答验收记录（W.159 求职 Demo）
+# M2 RAG 检索问答验收记录
 
 **日期**：2026-12-24｜**验收人**：dsh-doubao（Doubao-Seed-Code）
 
