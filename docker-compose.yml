@@ -1,0 +1,29 @@
+version: "3.9"
+
+# M1.1 — pg16 + pgvector 一体化
+# 用法：docker compose up -d
+# 验收：docker exec -it his-pg psql -U rag -d rag -c "SELECT extversion FROM pg_extension WHERE extname='vector';"
+# 端口/口令走 .env（.env.example 已给默认值）；本文件不写真实密钥。
+
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: his-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ragdev}
+      POSTGRES_DB: ${POSTGRES_DB:-rag}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag} -d ${POSTGRES_DB:-rag}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

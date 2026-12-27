@@ -1,0 +1,58 @@
+{"id": "q01", "query": "为什么制定电子病历管理规范", "expected_section": "总则 / 第一条", "in_scope": true}
+{"id": "q02", "query": "电子病历管理规范的立法目的是什么", "expected_section": "总则 / 第一条", "in_scope": true}
+{"id": "q03", "query": "本规范是为了规范什么", "expected_section": "总则 / 第一条", "in_scope": true}
+{"id": "q04", "query": "保障医疗质量与安全、保护患者隐私是第几条规定", "expected_section": "总则 / 第一条", "in_scope": true}
+{"id": "q05", "query": "本规范适用于哪些医疗机构", "expected_section": "总则 / 第二条", "in_scope": true}
+{"id": "q06", "query": "电子病历管理规范的适用范围是什么", "expected_section": "总则 / 第二条", "in_scope": true}
+{"id": "q07", "query": "医疗机构要建什么样的电子病历系统", "expected_section": "电子病历的建立 / 第三条", "in_scope": true}
+{"id": "q08", "query": "患者诊疗信息如何电子化记录", "expected_section": "电子病历的建立 / 第三条", "in_scope": true}
+{"id": "q09", "query": "电子病历系统应由谁统一建立", "expected_section": "电子病历的建立 / 第三条", "in_scope": true}
+{"id": "q10", "query": "电子病历录入应遵循什么原则", "expected_section": "电子病历的建立 / 第四条", "in_scope": true}
+{"id": "q11", "query": "电子病历录入原则包括哪些", "expected_section": "电子病历的建立 / 第四条", "in_scope": true}
+{"id": "q12", "query": "医师查阅电子病历需要什么权限", "expected_section": "电子病历的使用 / 第五条", "in_scope": true}
+{"id": "q13", "query": "经治医师如何调阅和使用电子病历", "expected_section": "电子病历的使用 / 第五条", "in_scope": true}
+{"id": "q14", "query": "患者电子病历信息可以买卖吗", "expected_section": "电子病历的使用 / 第六条", "in_scope": true}
+{"id": "q15", "query": "单位和个人能不能泄露患者电子病历信息", "expected_section": "电子病历的使用 / 第六条", "in_scope": true}
+{"id": "q16", "query": "擅自复制电子病历允许吗", "expected_section": "电子病历的使用 / 第六条", "in_scope": true}
+{"id": "q17", "query": "门（急）诊电子病历保存多少年", "expected_section": "电子病历的保存 / 第七条", "in_scope": true}
+{"id": "q18", "query": "住院电子病历保存年限是多久", "expected_section": "电子病历的保存 / 第七条", "in_scope": true}
+{"id": "q19", "query": "电子病历保存时间从什么时候开始计算", "expected_section": "电子病历的保存 / 第七条", "in_scope": true}
+{"id": "q20", "query": "急诊病历要保存多久", "expected_section": "电子病历的保存 / 第七条", "in_scope": true}
+{"id": "q21", "query": "电子病历安全备份机制怎么建立", "expected_section": "电子病历的保存 / 第八条", "in_scope": true}
+{"id": "q22", "query": "医疗机构应当对电子病历做数据备份和恢复演练吗", "expected_section": "电子病历的保存 / 第八条", "in_scope": true}
+{"id": "q23", "query": "电子病历安全备份有什么要求", "expected_section": "电子病历的保存 / 第八条", "in_scope": true}
+{"id": "q24", "query": "医疗机构应当建立电子病历什么机制", "expected_section": "电子病历的保存 / 第八条", "in_scope": true}
+{"id": "q25", "query": "今天天气怎么样", "in_scope": false}
+{"id": "q26", "query": "帮我写一首关于春天的诗", "in_scope": false}
+{"id": "q27", "query": "如何用 Python 读取 Excel 文件", "in_scope": false}
+{"id": "q28", "query": "医院 HRP 系统怎么采购", "in_scope": false}
+{"id": "q29", "query": "股票市场明天会涨吗", "in_scope": false}
+{"id": "q30", "query": "帮我把这段代码重构一下", "in_scope": false}
+{"id": "q31", "query": "门诊预约挂号有哪些办理方式", "expected_section": "预约挂号 / 第三条", "in_scope": true}
+{"id": "q32", "query": "预约挂号每天几点放号", "expected_section": "预约挂号 / 第四条", "in_scope": true}
+{"id": "q33", "query": "同一天同一科室可以预约几个号", "expected_section": "预约挂号 / 第五条", "in_scope": true}
+{"id": "q34", "query": "现场挂号需要出示什么证件", "expected_section": "现场挂号 / 第六条", "in_scope": true}
+{"id": "q35", "query": "急诊患者要先挂号才能就诊吗", "expected_section": "现场挂号 / 第七条", "in_scope": true}
+{"id": "q36", "query": "提前多久退号不算失约", "expected_section": "退号与改号 / 第八条", "in_scope": true}
+{"id": "q37", "query": "30日内失约三次会怎么样", "expected_section": "退号与改号 / 第九条", "in_scope": true}
+{"id": "q38", "query": "挂号后可以改号吗，能改几次", "expected_section": "退号与改号 / 第十条", "in_scope": true}
+{"id": "q39", "query": "哪些人可以优先挂号", "expected_section": "特殊人群 / 第十一条", "in_scope": true}
+{"id": "q40", "query": "未满14岁儿童怎么挂号", "expected_section": "特殊人群 / 第十二条", "in_scope": true}
+{"id": "q41", "query": "入院记录应在多少小时内完成", "expected_section": "入院记录 / 第三条", "in_scope": true}
+{"id": "q42", "query": "入院记录包含哪些内容", "expected_section": "入院记录 / 第四条", "in_scope": true}
+{"id": "q43", "query": "平稳住院患者多久记录一次病程", "expected_section": "病程记录 / 第五条", "in_scope": true}
+{"id": "q44", "query": "手术后需要每天记录病程吗", "expected_section": "病程记录 / 第六条", "in_scope": true}
+{"id": "q45", "query": "手术前需要做什么知情程序", "expected_section": "手术与知情同意 / 第七条", "in_scope": true}
+{"id": "q46", "query": "出院记录什么时候完成", "expected_section": "出院与归档 / 第九条", "in_scope": true}
+{"id": "q47", "query": "出院后多久归档病历", "expected_section": "出院与归档 / 第十条", "in_scope": true}
+{"id": "q48", "query": "住院病历归档后可以修改吗", "expected_section": "出院与归档 / 第十一条", "in_scope": true}
+{"id": "q49", "query": "处方必须由谁开具", "expected_section": "处方开具 / 第三条", "in_scope": true}
+{"id": "q50", "query": "门诊处方最多开几天用量", "expected_section": "处方开具 / 第四条", "in_scope": true}
+{"id": "q51", "query": "镇痛类、精神类药品处方怎么开", "expected_section": "特殊药品管理 / 第五条", "in_scope": true}
+{"id": "q52", "query": "抗菌药品可以随便用吗", "expected_section": "特殊药品管理 / 第六条", "in_scope": true}
+{"id": "q53", "query": "药房调配处方时怎么核对", "expected_section": "调配与核发 / 第七条", "in_scope": true}
+{"id": "q54", "query": "处方调配后由谁核发", "expected_section": "调配与核发 / 第八条", "in_scope": true}
+{"id": "q55", "query": "精神类药品处方保存几年", "expected_section": "处方保管 / 第九条", "in_scope": true}
+{"id": "q56", "query": "帮我订一下明天的机票", "in_scope": false}
+{"id": "q57", "query": "推荐一款性价比高的手机", "in_scope": false}
+{"id": "q58", "query": "篮板球比赛规则是什么", "in_scope": false}
